@@ -38,6 +38,11 @@ public class News {
     @Column(nullable = false)
     private LocalDateTime dateUpdate;
 
+    public void putNewsState(NewsState newsState) {
+        this.newsState = newsState;
+        this.dateUpdate = LocalDateTime.now();
+    }
+
     private News(NewsBuilder builder) {
         this.resident = builder.resident;
         this.title = builder.title;

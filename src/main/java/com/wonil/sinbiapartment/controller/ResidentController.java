@@ -1,5 +1,6 @@
 package com.wonil.sinbiapartment.controller;
 
+import com.wonil.sinbiapartment.enums.ResidentGroup;
 import com.wonil.sinbiapartment.model.CommonResult;
 import com.wonil.sinbiapartment.model.resident.ResidentRequest;
 import com.wonil.sinbiapartment.service.ResidentService;
@@ -27,13 +28,13 @@ public class ResidentController {
         return ResponseService.getSuccessResult();
     }
 
-//    @ApiImplicitParams({
-//            @ApiImplicitParam(name = "residentId", value = "회원 등록번호", required = true)
-//    })
-//    @ApiOperation(value = "권한 수정하기")
-//    @PutMapping("/admin/{residentId}")
-//    public CommonResult putResidentAdmin(@PathVariable long residentId, @RequestParam boolean isAdmin) {
-//        residentService.putResidentAdmin(residentId, isAdmin);
-//        return ResponseService.getSuccessResult();
-//    }
+    @ApiImplicitParams({
+            @ApiImplicitParam(name = "residentId", value = "회원 등록번호", required = true)
+    })
+    @ApiOperation(value = "권한 수정하기")
+    @PutMapping("/resident-group/{residentId}")
+    public CommonResult putResidentAdmin(@PathVariable long residentId, @RequestParam ResidentGroup residentGroup) {
+        residentService.putResidentAdmin(residentId, residentGroup);
+        return ResponseService.getSuccessResult();
+    }
 }

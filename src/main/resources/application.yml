@@ -21,5 +21,3 @@ spring:
       hibernate jdbc:
         lob:
           non_contextual_creation: true
-  jwt:
-    secret: dnjsdlf

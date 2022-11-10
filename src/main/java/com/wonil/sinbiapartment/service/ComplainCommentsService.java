@@ -21,7 +21,6 @@ public class ComplainCommentsService {
 
     /**
      * 민원 게시글에 대한 댓글 작성하기
-     * 민원의 게시글은 가독성을 위해 관리자만 댓글 가능하도록 구현
      *
      * @param resident 회원 시퀀스
      * @param complain 민원 게시글 시퀀스
@@ -30,11 +29,15 @@ public class ComplainCommentsService {
     public void setComplainComments(Resident resident, Complain complain, ComplainCommentsRequest request) {
         ComplainComments complainComments = new ComplainComments.ServiceCounterCommentsBuilder(resident, complain, request).build();
 
-       // if (!complainComments.getResident().getIsAdmin()) throw new CCheckAdminException();
-
         complainCommentsRepository.save(complainComments);
     }
 
+    /**
+     * 민원 게시글 시퀀스를 받아 해당 댓글 가져오기
+     *
+     * @param complainId
+     * @return
+     */
     public ListResult<ComplainCommentsItem> getComplainComments(long complainId) {
         List<ComplainComments> complainComments = complainCommentsRepository.findAllByComplain_IdOrderByIdDesc(complainId);
         List<ComplainCommentsItem> result = new LinkedList<>();

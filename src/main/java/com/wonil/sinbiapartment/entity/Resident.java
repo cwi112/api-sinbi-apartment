@@ -7,19 +7,15 @@ import io.swagger.annotations.ApiModelProperty;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
-import org.springframework.security.core.GrantedAuthority;
-import org.springframework.security.core.authority.SimpleGrantedAuthority;
-import org.springframework.security.core.userdetails.UserDetails;
 
 import javax.persistence.*;
 import java.time.LocalDateTime;
-import java.util.Collection;
-import java.util.Collections;
+
 
 @Entity
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
-public class Resident implements UserDetails {
+public class Resident {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -56,9 +52,14 @@ public class Resident implements UserDetails {
     @Column(nullable = false)
     private LocalDateTime dateCreate;
 
+    public void putResidentRight(ResidentGroup residentGroup) {
+        this.residentGroup = residentGroup;
+    }
+
     private Resident(ResidentBuilder builder) {
         this.username = builder.username;
         this.password = builder.password;
+        this.residentGroup = builder.residentGroup;
         this.isEnable = builder.isEnable;
         this.name = builder.name;
         this.address = builder.address;
@@ -68,34 +69,10 @@ public class Resident implements UserDetails {
         this.dateCreate = builder.dateCreate;
     }
 
-    @Override
-    public Collection<? extends GrantedAuthority> getAuthorities() {
-        return Collections.singleton(new SimpleGrantedAuthority(residentGroup.toString()));
-    }
-
-    @Override
-    public boolean isAccountNonExpired() {
-        return true;
-    }
-
-    @Override
-    public boolean isAccountNonLocked() {
-        return true;
-    }
-
-    @Override
-    public boolean isCredentialsNonExpired() {
-        return true;
-    }
-
-    @Override
-    public boolean isEnabled() {
-        return this.isEnable;
-    }
-
     public static class ResidentBuilder implements CommonModelBuilder<Resident> {
         private final String username;
         private final String password;
+        private final ResidentGroup residentGroup;
         private final Boolean isEnable;
         private final String name;
         private final String address;
@@ -107,6 +84,7 @@ public class Resident implements UserDetails {
         public ResidentBuilder(ResidentRequest request) {
             this.username = request.getUsername();
             this.password = request.getPassword();
+            this.residentGroup = ResidentGroup.ROLE_USER;
             this.isEnable = true;
             this.name = request.getName();
             this.address = request.getAddress();

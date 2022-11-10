@@ -1,10 +1,13 @@
 package com.wonil.sinbiapartment.model.resident;
 
+import com.wonil.sinbiapartment.enums.ResidentGroup;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Getter;
 import lombok.Setter;
 import org.hibernate.validator.constraints.Length;
 
+import javax.persistence.EnumType;
+import javax.persistence.Enumerated;
 import javax.validation.constraints.NotNull;
 import java.time.LocalDateTime;
 
