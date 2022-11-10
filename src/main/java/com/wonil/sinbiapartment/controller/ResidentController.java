@@ -1,0 +1,39 @@
+package com.wonil.sinbiapartment.controller;
+
+import com.wonil.sinbiapartment.model.CommonResult;
+import com.wonil.sinbiapartment.model.resident.ResidentRequest;
+import com.wonil.sinbiapartment.service.ResidentService;
+import com.wonil.sinbiapartment.service.ResponseService;
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiImplicitParam;
+import io.swagger.annotations.ApiImplicitParams;
+import io.swagger.annotations.ApiOperation;
+import lombok.RequiredArgsConstructor;
+import org.springframework.web.bind.annotation.*;
+
+import javax.validation.Valid;
+
+@Api(tags = "입주민 관리")
+@RestController
+@RequiredArgsConstructor
+@RequestMapping("/v1/resident")
+public class ResidentController {
+    private final ResidentService residentService;
+
+    @ApiOperation(value = "입주민 등록")
+    @PostMapping("/new")
+    public CommonResult setResident(@RequestBody @Valid ResidentRequest request) {
+        residentService.setResident(request);
+        return ResponseService.getSuccessResult();
+    }
+
+    @ApiImplicitParams({
+            @ApiImplicitParam(name = "residentId", value = "회원 등록번호", required = true)
+    })
+    @ApiOperation(value = "권한 수정하기")
+    @PutMapping("/admin/{residentId}")
+    public CommonResult putResidentAdmin(@PathVariable long residentId, @RequestParam boolean isAdmin) {
+        residentService.putResidentAdmin(residentId, isAdmin);
+        return ResponseService.getSuccessResult();
+    }
+}
