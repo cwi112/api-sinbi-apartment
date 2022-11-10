@@ -30,7 +30,7 @@ public class ComplainCommentsService {
     public void setComplainComments(Resident resident, Complain complain, ComplainCommentsRequest request) {
         ComplainComments complainComments = new ComplainComments.ServiceCounterCommentsBuilder(resident, complain, request).build();
 
-        if (!complainComments.getResident().getIsAdmin()) throw new CCheckAdminException();
+       // if (!complainComments.getResident().getIsAdmin()) throw new CCheckAdminException();
 
         complainCommentsRepository.save(complainComments);
     }

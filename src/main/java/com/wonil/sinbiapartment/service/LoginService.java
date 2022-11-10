@@ -13,14 +13,14 @@ import org.springframework.stereotype.Service;
 public class LoginService {
     private final ResidentRepository residentRepository;
 
-    public LoginResponse doResidentLogin(LoginRequest request) {
-        Resident resident = residentRepository.findByUsernameAndIsAdminFalse(request.getUsername()).orElseThrow(CMissingDataException::new);
-
-        if (!resident.getIsEnable()) throw new CCheckEnableException();
-        if (!resident.getUsername().equals(request.getUsername())) throw new CDoesNotMatchAccountException();
-        if (!resident.getPassword().equals(request.getPassword())) throw new CDoesNotMatchPasswordException();
-        if (resident.getIsAdmin()) throw new CCheckAdminException();
-
-        return new LoginResponse.LoginResponseBuilder(resident).build();
-    }
+//    public LoginResponse doResidentLogin(LoginRequest request) {
+//        //Resident resident = residentRepository.findByUsernameAndIsAdminFalse(request.getUsername()).orElseThrow(CMissingDataException::new);
+//
+//        if (!resident.getIsEnable()) throw new CCheckEnableException();
+//        if (!resident.getUsername().equals(request.getUsername())) throw new CDoesNotMatchAccountException();
+//        if (!resident.getPassword().equals(request.getPassword())) throw new CDoesNotMatchPasswordException();
+//        if (resident.getIsAdmin()) throw new CCheckAdminException();
+//
+//        return new LoginResponse.LoginResponseBuilder(resident).build();
+//    }
 }

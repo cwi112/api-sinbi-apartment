@@ -56,4 +56,16 @@ public class ExceptionAdvice {
     protected CommonResult customException(HttpServletRequest request, CCheckResidentException e) {
         return ResponseService.getFailResult(ResultCode.CHECK_RESIDENT);
     }
+
+    @ExceptionHandler(CAccessDeniedException.class)
+    @ResponseStatus(HttpStatus.UNAUTHORIZED)
+    protected CommonResult customException(HttpServletRequest request, CAccessDeniedException e) {
+        return ResponseService.getFailResult(ResultCode.ACCESS_DENIED);
+    }
+
+    @ExceptionHandler(CUsernameSignInFailedException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    protected CommonResult customException(HttpServletRequest request, CUsernameSignInFailedException e) {
+        return ResponseService.getFailResult(ResultCode.USERNAME_SIGN_IN_FAILED);
+    }
 }

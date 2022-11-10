@@ -1,19 +1,25 @@
 package com.wonil.sinbiapartment.entity;
 
+import com.wonil.sinbiapartment.enums.ResidentGroup;
 import com.wonil.sinbiapartment.interfaces.CommonModelBuilder;
 import com.wonil.sinbiapartment.model.resident.ResidentRequest;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.userdetails.UserDetails;
 
 import javax.persistence.*;
 import java.time.LocalDateTime;
+import java.util.Collection;
+import java.util.Collections;
 
 @Entity
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
-public class Resident {
+public class Resident implements UserDetails {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -24,13 +30,13 @@ public class Resident {
     @Column(nullable = false, length = 20)
     private String password;
 
+    @Column(nullable = false, length = 20)
+    @Enumerated(EnumType.STRING)
+    private ResidentGroup residentGroup;
+
     @ApiModelProperty(notes = "거주여부")
     @Column(nullable = false)
     private Boolean isEnable;
-
-    @ApiModelProperty(notes = "관리자 여부")
-    @Column(nullable = false)
-    private Boolean isAdmin;
 
     @Column(nullable = false, length = 20)
     private String name;
@@ -50,15 +56,10 @@ public class Resident {
     @Column(nullable = false)
     private LocalDateTime dateCreate;
 
-    public void putResidentAdmin(Boolean isAdmin) {
-        this.isAdmin = isAdmin;
-    }
-
     private Resident(ResidentBuilder builder) {
         this.username = builder.username;
         this.password = builder.password;
         this.isEnable = builder.isEnable;
-        this.isAdmin = builder.isAdmin;
         this.name = builder.name;
         this.address = builder.address;
         this.apt_dong = builder.apt_dong;
@@ -67,11 +68,35 @@ public class Resident {
         this.dateCreate = builder.dateCreate;
     }
 
+    @Override
+    public Collection<? extends GrantedAuthority> getAuthorities() {
+        return Collections.singleton(new SimpleGrantedAuthority(residentGroup.toString()));
+    }
+
+    @Override
+    public boolean isAccountNonExpired() {
+        return true;
+    }
+
+    @Override
+    public boolean isAccountNonLocked() {
+        return true;
+    }
+
+    @Override
+    public boolean isCredentialsNonExpired() {
+        return true;
+    }
+
+    @Override
+    public boolean isEnabled() {
+        return this.isEnable;
+    }
+
     public static class ResidentBuilder implements CommonModelBuilder<Resident> {
         private final String username;
         private final String password;
         private final Boolean isEnable;
-        private final Boolean isAdmin;
         private final String name;
         private final String address;
         private final Integer apt_dong;
@@ -83,7 +108,6 @@ public class Resident {
             this.username = request.getUsername();
             this.password = request.getPassword();
             this.isEnable = true;
-            this.isAdmin = false; // true 관리자 false 입주민
             this.name = request.getName();
             this.address = request.getAddress();
             this.apt_dong = request.getApt_dong();

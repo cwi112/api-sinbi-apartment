@@ -28,7 +28,7 @@ public class NewsService {
     public void setNews(Resident resident, NewsRequest request) {
         News news = new News.NewsBuilder(resident, request).build();
 
-        if (!news.getResident().getIsAdmin()) throw new CCheckAdminException();
+       // if (!news.getResident().getIsAdmin()) throw new CCheckAdminException();
         newsRepository.save(news);
     }
 
