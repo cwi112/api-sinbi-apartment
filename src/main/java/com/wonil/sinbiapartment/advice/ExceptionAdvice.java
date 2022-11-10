@@ -68,4 +68,11 @@ public class ExceptionAdvice {
     protected CommonResult customException(HttpServletRequest request, CUsernameSignInFailedException e) {
         return ResponseService.getFailResult(ResultCode.USERNAME_SIGN_IN_FAILED);
     }
+
+    // 권한이 없는 경우
+    @ExceptionHandler(CAuthenticationEntryPointException.class)
+    @ResponseStatus(HttpStatus.UNAUTHORIZED) // *
+    protected CommonResult customException(HttpServletRequest request, CAuthenticationEntryPointException e) {
+        return ResponseService.getFailResult(ResultCode.AUTHENTICATION_ENTRY_POINT);
+    }
 }
