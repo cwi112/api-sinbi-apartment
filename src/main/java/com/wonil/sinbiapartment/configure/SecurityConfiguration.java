@@ -57,6 +57,19 @@ public class SecurityConfiguration extends WebSecurityConfigurerAdapter {
                 .and()
                     .authorizeRequests()
                         .antMatchers(HttpMethod.GET, "/exception/**").permitAll() // 전체 허용
+                        .antMatchers("/v1/complain/new").hasAnyRole("USER") // 민원 등록
+                        .antMatchers("/v1/complain/all").hasAnyRole("ADMIN", "USER") // 민원 전체리스트
+                        .antMatchers("/v1/complain/received").hasAnyRole("ADMIN", "USER") // 민원(접수)리스트
+                        .antMatchers("/v1/complain/ongoing").hasAnyRole("ADMIN", "USER") // 민원(진행중)리스트
+                        .antMatchers("/v1/complain/complete").hasAnyRole("ADMIN", "USER") // 민원(완료)리스트
+                        .antMatchers("/v1/complain/detail/{complainId}").hasAnyRole("ADMIN", "USER") // 민원 Detail
+                        .antMatchers("/v1/visit-car/new").hasAnyRole("ADMIN", "USER") // 방문차량 등록
+                        .antMatchers("/v1/visit-car/all").hasAnyRole("ADMIN", "USER") // 방문차량 신청 전체리스트
+                        .antMatchers("/v1/house-member/family-detail").hasAnyRole("USER") // 세대주의 세대원 이름 불러오기
+                        .antMatchers("/v1/resident/my-info").hasAnyRole("USER") // 내 정보 가져오기
+                        .antMatchers("/v1/house-member/new").hasAnyRole("ADMIN", "USER") // 세대원 등록
+                        .antMatchers("/v1/complain-comments/comments/{complainId}").hasAnyRole("USER") // 민원 댓글 가져오기
+                        .antMatchers("/v1/complain-comments/resident/complain/{complainId}").hasAnyRole("USER") // 민원 댓글작성
                         .antMatchers("/v1/login/**").permitAll() // 전체허용
                         .antMatchers("/v1/auth-test/test-admin").hasAnyRole("ADMIN")
                         .antMatchers("/v1/auth-test/test-user").hasAnyRole("USER")

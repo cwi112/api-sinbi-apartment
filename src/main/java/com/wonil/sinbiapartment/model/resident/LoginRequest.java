@@ -11,7 +11,7 @@ import javax.validation.constraints.NotNull;
 @Setter
 public class LoginRequest {
     @NotNull
-    @Length(min = 5, max = 20)
+    @Length(min = 8, max = 20)
     @ApiModelProperty(required = true)
     private String username;
 

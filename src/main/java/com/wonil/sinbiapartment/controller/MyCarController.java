@@ -23,13 +23,11 @@ public class MyCarController {
     private final MyCarService myCarService;
     private final ResidentService residentService;
 
-    @ApiImplicitParams({
-            @ApiImplicitParam(name = "residentId", value = "회원 등록번호", required = true)
-    })
+
     @ApiOperation(value = "우리집 자동차 등록")
-    @PostMapping("/new/{residentId}")
+    @PostMapping("/new")
     public CommonResult setMyCar(@PathVariable long residentId, @RequestBody @Valid MyCarRequest request) {
-        Resident resident = residentService.getResident(residentId);
+        Resident resident = residentService.getResident();
         myCarService.setMyCar(resident, request);
 
         return ResponseService.getSuccessResult();

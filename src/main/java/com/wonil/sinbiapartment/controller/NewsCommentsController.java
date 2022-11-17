@@ -34,12 +34,11 @@ public class NewsCommentsController {
             @ApiImplicitParam(name = "newsId", value = "아파트 소식 게시글 등록번호", required = true)
     })
     @ApiOperation(value = "게시물 댓글 작성")
-    @PostMapping("/resident/{residentId}/news/{newsId}")
+    @PostMapping("/resident/news/{newsId}")
     public CommonResult setNewsComments(
-            @PathVariable long residentId,
             @PathVariable long newsId,
             @RequestBody @Valid NewsCommentsRequest request) {
-        Resident resident = residentService.getResident(residentId);
+        Resident resident = residentService.getResident();
         News news = newsService.getNewsId(newsId);
         newsCommentsService.setNewsComments(resident, news, request);
 

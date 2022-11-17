@@ -75,4 +75,10 @@ public class ExceptionAdvice {
     protected CommonResult customException(HttpServletRequest request, CCheckResidentException e) {
         return ResponseService.getFailResult(ResultCode.CHECK_RESIDENT);
     }
+
+    @ExceptionHandler(CCheckComplainDetailException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    protected CommonResult customException(HttpServletRequest request, CCheckComplainDetailException e) {
+        return ResponseService.getFailResult(ResultCode.CHECK_COMPLAIN_DETAIL);
+    }
 }

@@ -2,12 +2,14 @@ package com.wonil.sinbiapartment.service;
 
 import com.wonil.sinbiapartment.entity.Resident;
 import com.wonil.sinbiapartment.enums.ResidentGroup;
+import com.wonil.sinbiapartment.exception.CAccessDeniedException;
 import com.wonil.sinbiapartment.exception.CCheckResidentException;
 import com.wonil.sinbiapartment.exception.CMissingDataException;
 import com.wonil.sinbiapartment.model.resident.MyInfoItem;
-import com.wonil.sinbiapartment.model.resident.ResidentRequest;
 import com.wonil.sinbiapartment.repository.ResidentRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
 @RequiredArgsConstructor
@@ -15,14 +17,21 @@ import org.springframework.stereotype.Service;
 public class ResidentService {
     private final ResidentRepository residentRepository;
 
+    public Resident getMemberData() {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        String username = authentication.getName();
+        Resident resident = residentRepository.findByUsername(username).orElseThrow(CMissingDataException::new); // 회원정보가 없습니다 던지기
+        if (!resident.getIsEnable()) throw new CAccessDeniedException(); // 회원이 탈퇴상태라면 권한이 없습니다 던지기
+        return resident;
+    }
     /**
      * 해당 시퀀스 Record 반환
      *
-     * @param residentId 회원 시퀀스
      * @return Resident Record
      */
-    public Resident getResident(long residentId) {
-        return residentRepository.findById(residentId).orElseThrow(CCheckResidentException::new);
+    public Resident getResident() {
+        Resident resident = getMemberData();
+        return residentRepository.findById(resident.getId()).orElseThrow(CCheckResidentException::new);
     }
 
 //    /**
@@ -35,8 +44,9 @@ public class ResidentService {
 //        residentRepository.save(resident);
 //    }
 
-    public MyInfoItem getMyInfo(long residentId) {
-        Resident resident = residentRepository.findById(residentId).orElseThrow(CMissingDataException::new);
+    public MyInfoItem getMyInfo() {
+        Resident residentToken = getMemberData();
+        Resident resident = residentRepository.findById(residentToken.getId()).orElseThrow(CMissingDataException::new);
         return new MyInfoItem.MyInfoItemBuilder(resident).build();
     }
 

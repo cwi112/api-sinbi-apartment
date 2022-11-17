@@ -32,13 +32,11 @@ public class ResidentController {
         return ResponseService.getSuccessResult();
     }
 
-    @ApiImplicitParams({
-            @ApiImplicitParam(name = "residentId", value = "회원 등록번호", required = true)
-    })
+
     @ApiOperation(value = "내 정보 가져오기")
-    @GetMapping("/my-info/{residentId}")
-    public SingleResult<MyInfoItem> getMyInfo(@PathVariable long residentId) {
-        return ResponseService.getSingleResult(residentService.getMyInfo(residentId));
+    @GetMapping("/my-info")
+    public SingleResult<MyInfoItem> getMyInfo() {
+        return ResponseService.getSingleResult(residentService.getMyInfo());
     }
 
     @ApiImplicitParams({

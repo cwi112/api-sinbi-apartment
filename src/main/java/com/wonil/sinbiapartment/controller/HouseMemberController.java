@@ -26,24 +26,19 @@ public class HouseMemberController {
     private final HouseMemberService houseMemberService;
     private final ResidentService residentService;
 
-    @ApiImplicitParams({
-            @ApiImplicitParam(name = "residentId", value = "회원 등록번호", required = true)
-    })
+
     @ApiOperation(value = "세대원 등록")
-    @PostMapping("/new/{residentId}")
-    public CommonResult setHouseMember(@PathVariable long residentId, @RequestBody @Valid HouseMemberRequest request) {
-        Resident resident = residentService.getResident(residentId);
-        houseMemberService.setHouseMember(resident, request);
+    @PostMapping("/new")
+    public CommonResult setHouseMember(@RequestBody @Valid HouseMemberRequest request) {
+        houseMemberService.setHouseMember(request);
 
         return ResponseService.getSuccessResult();
     }
 
-    @ApiImplicitParams({
-            @ApiImplicitParam(name = "residentId", value = "회원 등록번호", required = true)
-    })
+
     @ApiOperation(value = "가족 구성원 이름 가져오기")
-    @GetMapping("/family-detail/{residentId}")
-    public ListResult<FamilyDetailItem> getFamilyDetail(@PathVariable long residentId) {
-        return ResponseService.getListResult(houseMemberService.getFamilyDetail(residentId), true);
+    @GetMapping("/family-detail")
+    public ListResult<FamilyDetailItem> getFamilyDetail() {
+        return ResponseService.getListResult(houseMemberService.getFamilyDetail(), true);
     }
 }

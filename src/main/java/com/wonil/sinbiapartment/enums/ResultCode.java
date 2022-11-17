@@ -18,7 +18,8 @@ public enum ResultCode {
     DOES_NOT_MATCH_ACCOUNT(-10002, "아이디가 일치하지 않습니다."),
     CHECK_ADMIN(-10003, "권한을 확인해주세요"),
     CHECK_ENABLE(-10004, "탈퇴한 회원입니다."),
-    CHECK_RESIDENT(-10005, "유효하지 않는 회원입니다.");
+    CHECK_RESIDENT(-10005, "유효하지 않는 회원입니다."),
+    CHECK_COMPLAIN_DETAIL(-10006, "유효하지 않은 게시물 입니다.");
 
     private final Integer code;
     private final String msg;

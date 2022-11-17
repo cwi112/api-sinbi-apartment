@@ -26,25 +26,20 @@ public class VisitCarController {
     private final VisitCarService visitCarService;
     private final ResidentService residentService;
 
-    @ApiImplicitParams({
-            @ApiImplicitParam(name = "residentId", value = "회원 등록번호", required = true)
-    })
+
     @ApiOperation(value = "방문차량 등록")
-    @PostMapping("/new/{residentId}")
-    public CommonResult setVisitCar(@PathVariable long residentId, @RequestBody @Valid VisitCarRequest request) {
-        Resident resident = residentService.getResident(residentId);
-        visitCarService.setVisitCar(resident, request);
+    @PostMapping("/new")
+    public CommonResult setVisitCar(@RequestBody @Valid VisitCarRequest request) {
+        visitCarService.setVisitCar(request);
 
         return ResponseService.getSuccessResult();
     }
 
-    @ApiImplicitParams({
-            @ApiImplicitParam(name = "residentId", value = "회원 등록번호", required = true)
-    })
+
     @ApiOperation(value = "방문차량 리스트 가져오기")
-    @GetMapping("/all/{residentId}")
-    public ListResult<VisitCarListItem> getVisitCarDetail(@PathVariable long residentId) {
-        return ResponseService.getListResult(visitCarService.getVisitCarDetail(residentId), true);
+    @GetMapping("/all")
+    public ListResult<VisitCarListItem> getVisitCarDetail() {
+        return ResponseService.getListResult(visitCarService.getVisitCarDetail(), true);
     }
 
     @ApiImplicitParams({

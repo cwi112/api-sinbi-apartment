@@ -29,19 +29,16 @@ public class ComplainCommentsController {
     private final ComplainCommentsService complainCommentsService;
 
     @ApiImplicitParams({
-            @ApiImplicitParam(name = "residentId", value = "회원 등록번호", required = true),
             @ApiImplicitParam(name = "complainId", value = "민원 게시글 등록번호", required = true)
     })
     @ApiOperation(value = "민원 게시글 댓글 작성")
-    @PostMapping("/resident/{residentId}/complain/{complainId}")
+    @PostMapping("/resident/complain/{complainId}")
     public CommonResult setComplainComments(
-            @PathVariable long residentId,
             @PathVariable long complainId,
             @RequestBody @Valid ComplainCommentsRequest request) {
 
-        Resident resident = residentService.getResident(residentId);
         Complain complain = complainService.getComplain(complainId);
-        complainCommentsService.setComplainComments(resident, complain, request);
+        complainCommentsService.setComplainComments(complain, request);
         return ResponseService.getSuccessResult();
     }
 
@@ -51,6 +48,7 @@ public class ComplainCommentsController {
     @ApiOperation(value = "민원 게시글 댓글 가져오기")
     @GetMapping("/comments/{complainId}")
     public ListResult<ComplainCommentsItem> getComplainComments(@PathVariable long complainId) {
-        return ResponseService.getListResult(complainCommentsService.getComplainComments(complainId), true);
+        Complain complain = complainService.getComplain(complainId);
+        return ResponseService.getListResult(complainCommentsService.getComplainComments(complain.getId()), true);
     }
 }

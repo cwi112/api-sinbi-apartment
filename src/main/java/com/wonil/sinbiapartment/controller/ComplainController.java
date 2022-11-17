@@ -29,14 +29,11 @@ public class ComplainController {
     private final ComplainService complainService;
     private final ResidentService residentService;
 
-    @ApiImplicitParams({
-            @ApiImplicitParam(name = "residentId", value = "회원 등록번호", required = true)
-    })
+
     @ApiOperation(value = "민원 등록")
-    @PostMapping("/new/{residentId}")
-    public CommonResult setComplain(@PathVariable long residentId, @RequestBody @Valid ComplainRequest request) {
-        Resident resident = residentService.getResident(residentId);
-        complainService.setComplain(resident, request);
+    @PostMapping("/new")
+    public CommonResult setComplain(@RequestBody @Valid ComplainRequest request) {
+        complainService.setComplain(request);
         return ResponseService.getSuccessResult();
     }
 

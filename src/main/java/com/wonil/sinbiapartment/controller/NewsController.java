@@ -28,13 +28,11 @@ public class NewsController {
     private final NewsService newsService;
     private final ResidentService residentService;
 
-    @ApiImplicitParams({
-            @ApiImplicitParam(name = "residentId", value = "회원 등록번호", required = true)
-    })
+
     @ApiOperation(value = "아파트 소식 등록")
-    @PostMapping("/new/{residentId}")
-    public CommonResult setNews(@PathVariable long residentId, @RequestBody @Valid NewsRequest request) {
-        Resident resident = residentService.getResident(residentId);
+    @PostMapping("/new")
+    public CommonResult setNews(@RequestBody @Valid NewsRequest request) {
+        Resident resident = residentService.getResident();
         newsService.setNews(resident, request);
 
         return ResponseService.getSuccessResult();
