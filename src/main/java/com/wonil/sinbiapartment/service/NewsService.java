@@ -39,6 +39,10 @@ public class NewsService {
         newsRepository.save(news);
     }
 
+    public News getNewsId(long newsId) {
+        return newsRepository.findById(newsId).orElseThrow(CMissingDataException::new);
+    }
+
     /**
      * 아파트 소식 제목 리스트 가져오기
      *

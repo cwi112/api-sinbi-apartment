@@ -24,6 +24,11 @@ public class ResidentRequest {
     @ApiModelProperty(required = true)
     private String password;
 
+    @ApiModelProperty(notes = "비밀번호 확인", required = true)
+    @NotNull
+    @Length(min = 8, max = 20)
+    private String passwordRe;
+
     @NotNull
     @Length(min = 2, max = 20)
     @ApiModelProperty(required = true)

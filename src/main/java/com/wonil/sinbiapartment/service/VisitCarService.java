@@ -1,0 +1,65 @@
+package com.wonil.sinbiapartment.service;
+
+import com.wonil.sinbiapartment.entity.Resident;
+import com.wonil.sinbiapartment.entity.VisitCar;
+import com.wonil.sinbiapartment.enums.ApprovalState;
+import com.wonil.sinbiapartment.exception.CMissingDataException;
+import com.wonil.sinbiapartment.model.ListResult;
+import com.wonil.sinbiapartment.model.visitcar.VisitCarListItem;
+import com.wonil.sinbiapartment.model.visitcar.VisitCarRequest;
+import com.wonil.sinbiapartment.repository.VisitCarRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+
+import java.util.LinkedList;
+import java.util.List;
+
+@Service
+@RequiredArgsConstructor
+public class VisitCarService {
+    private final VisitCarRepository visitCarRepository;
+
+    /**
+     * 입주민이 신청할 방문차량 작성 메소드
+     *
+     * @param resident 입주민 Record
+     * @param request   방문차량 신청 작성 Model
+     */
+    public void setVisitCar(Resident resident, VisitCarRequest request) {
+        VisitCar visitCar = new VisitCar.VisitCarBuilder(resident, request).build();
+        visitCarRepository.save(visitCar);
+    }
+
+    /**
+     * 본인이 신청한 방문차량 리스트 가져오기
+     *
+     * @param residentId 입주민 시퀀스
+     * @return 리스트의 내용을 보여줄 Model
+     */
+    public ListResult<VisitCarListItem> getVisitCarDetail(long residentId) {
+        List<VisitCar> visitCars = visitCarRepository.findAllByResident_Id(residentId);
+        List<VisitCarListItem> result = new LinkedList<>();
+
+        visitCars.forEach(visitCar -> {
+            VisitCarListItem visitCarListItem = new VisitCarListItem.VisitCarListItemBuilder(visitCar).build();
+            result.add(visitCarListItem);
+        });
+        return ListConvertService.settingResult(result);
+    }
+
+    /**
+     * 입주민이 등록한 방문차량 승인하는 메소드
+     *
+     * @param visitCarId 방문차량 등록 시퀀스
+     * @param isApproval 승인 or 반려 여부
+     */
+    public void putVisitCarApproval(long visitCarId, boolean isApproval) {
+        VisitCar visitCar = visitCarRepository.findById(visitCarId).orElseThrow(CMissingDataException::new);
+        visitCar.putVisitCarApproval(isApproval);
+        visitCarRepository.save(visitCar);
+    }
+
+    public void delVisitCar(long visitCarId) {
+        visitCarRepository.deleteById(visitCarId);
+    }
+}

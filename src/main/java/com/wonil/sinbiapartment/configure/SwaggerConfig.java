@@ -3,17 +3,18 @@ package com.wonil.sinbiapartment.configure;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpHeaders;
 import springfox.documentation.builders.PathSelectors;
 import springfox.documentation.builders.RequestHandlerSelectors;
-import springfox.documentation.service.ApiInfo;
-import springfox.documentation.service.ApiKey;
-import springfox.documentation.service.Contact;
+import springfox.documentation.service.*;
 import springfox.documentation.spi.DocumentationType;
+import springfox.documentation.spi.service.contexts.SecurityContext;
 import springfox.documentation.spring.web.plugins.Docket;
 import springfox.documentation.swagger2.annotations.EnableSwagger2;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.List;
 
 @Configuration // 설정 파일이기 때문에
 @EnableSwagger2 // Swagger2 를 사용 가능하게 하다
@@ -30,6 +31,8 @@ public class SwaggerConfig {
         title = TITLE_FIX + version;
 
         return new Docket(DocumentationType.SWAGGER_2)
+                .securityContexts(Collections.singletonList(securityContext()))
+                .securitySchemes(Collections.singletonList(getApiKey()))
                 .useDefaultResponseMessages(false)
                 .groupName(version)
                 .select()
@@ -37,7 +40,6 @@ public class SwaggerConfig {
                 .paths(PathSelectors.ant("/v1/**"))
                 .build()
                 .apiInfo(getApiInfo(title, version))
-                .securitySchemes(Collections.singletonList(getApiKey()))
                 .enable(true);
     }
 
@@ -48,6 +50,8 @@ public class SwaggerConfig {
         title = TITLE_FIX + version;
 
         return new Docket(DocumentationType.SWAGGER_2)
+                .securityContexts(Collections.singletonList(securityContext()))
+                .securitySchemes(Collections.singletonList(getApiKey()))
                 .useDefaultResponseMessages(false)
                 .groupName(version)
                 .select()
@@ -55,7 +59,6 @@ public class SwaggerConfig {
                 .paths(PathSelectors.ant("/v2/**"))
                 .build()
                 .apiInfo(getApiInfo(title, version))
-                .securitySchemes(Collections.singletonList(getApiKey()))
                 .enable(true);
     }
 
@@ -71,8 +74,19 @@ public class SwaggerConfig {
                 new ArrayList<>()
         );
     }
+    private SecurityContext securityContext() {
+        return SecurityContext.builder()
+                .securityReferences(defaultAuth())
+                .build();
+    }
 
+    private List<SecurityReference> defaultAuth() {
+        AuthorizationScope authorizationScope = new AuthorizationScope("global", "accessEverything");
+        AuthorizationScope[] authorizationScopes = new AuthorizationScope[1];
+        authorizationScopes[0] = authorizationScope;
+        return List.of(new SecurityReference(HttpHeaders.AUTHORIZATION, authorizationScopes));
+    }
     private ApiKey getApiKey() {
-        return new ApiKey("jwtToken", "X-AUTH-TOKEN", "header");
+        return new ApiKey("Authorization", HttpHeaders.AUTHORIZATION, "header");
     }
 }

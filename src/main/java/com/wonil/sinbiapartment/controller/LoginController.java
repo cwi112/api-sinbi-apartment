@@ -22,9 +22,9 @@ import javax.validation.Valid;
 public class LoginController {
     private final LoginService loginService;
 
-//    @ApiOperation(value = "입주민 로그인")
-//    @PostMapping("/resident")
-//    public SingleResult<LoginResponse> doResidentLogin(@RequestBody @Valid LoginRequest request) {
-//        return ResponseService.getSingleResult(loginService.doResidentLogin(request));
-//    }
+    @ApiOperation(value = "입주민 로그인")
+    @PostMapping("/resident")
+    public SingleResult<LoginResponse> doResidentLogin(@RequestBody @Valid LoginRequest request) {
+        return ResponseService.getSingleResult(loginService.doResidentLogin(request));
+    }
 }

@@ -7,15 +7,20 @@ import io.swagger.annotations.ApiModelProperty;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.userdetails.UserDetails;
 
 import javax.persistence.*;
 import java.time.LocalDateTime;
+import java.util.Collection;
+import java.util.Collections;
 
 
 @Entity
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
-public class Resident {
+public class Resident implements UserDetails {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -23,7 +28,7 @@ public class Resident {
     @Column(nullable = false, length = 20, unique = true)
     private String username;
 
-    @Column(nullable = false, length = 20)
+    @Column(nullable = false)
     private String password;
 
     @Column(nullable = false, length = 20)
@@ -59,8 +64,8 @@ public class Resident {
     private Resident(ResidentBuilder builder) {
         this.username = builder.username;
         this.password = builder.password;
-        this.residentGroup = builder.residentGroup;
         this.isEnable = builder.isEnable;
+        this.residentGroup = builder.residentGroup;
         this.name = builder.name;
         this.address = builder.address;
         this.apt_dong = builder.apt_dong;
@@ -69,11 +74,36 @@ public class Resident {
         this.dateCreate = builder.dateCreate;
     }
 
+    @Override
+    public Collection<? extends GrantedAuthority> getAuthorities() {
+        return Collections.singleton(new SimpleGrantedAuthority(residentGroup.toString()));
+    }
+
+    @Override
+    public boolean isAccountNonExpired() {
+        return true;
+    }
+
+    @Override
+    public boolean isAccountNonLocked() {
+        return true;
+    }
+
+    @Override
+    public boolean isCredentialsNonExpired() {
+        return true;
+    }
+
+    @Override
+    public boolean isEnabled() {
+        return this.isEnable;
+    }
+
     public static class ResidentBuilder implements CommonModelBuilder<Resident> {
         private final String username;
         private final String password;
-        private final ResidentGroup residentGroup;
         private final Boolean isEnable;
+        private final ResidentGroup residentGroup;
         private final String name;
         private final String address;
         private final Integer apt_dong;
@@ -81,11 +111,11 @@ public class Resident {
         private final String phone;
         private final LocalDateTime dateCreate;
 
-        public ResidentBuilder(ResidentRequest request) {
+        public ResidentBuilder(ResidentGroup residentGroup, ResidentRequest request) {
             this.username = request.getUsername();
             this.password = request.getPassword();
-            this.residentGroup = ResidentGroup.ROLE_USER;
             this.isEnable = true;
+            this.residentGroup = residentGroup;
             this.name = request.getName();
             this.address = request.getAddress();
             this.apt_dong = request.getApt_dong();

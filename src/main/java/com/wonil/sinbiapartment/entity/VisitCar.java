@@ -26,7 +26,7 @@ public class VisitCar {
 
     @ApiModelProperty(notes = "처리상태")
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false, length = 8)
+    @Column(nullable = false, length = 9)
     private ApprovalState approvalState;
 
     @ApiModelProperty(notes = "승인여부")
@@ -44,6 +44,20 @@ public class VisitCar {
 
     @Column(nullable = false)
     private LocalDateTime dateCreate;
+
+    public void putVisitCarApproval(Boolean isApproval) {
+        if (!isApproval) {
+            this.isApproval = false;
+            this.approvalState = ApprovalState.COMPANION;
+        } else {
+            this.isApproval = true;
+            this.approvalState = ApprovalState.COMPLETE;
+        }
+    }
+
+    public void putVisitCarState(ApprovalState approvalState) {
+        this.approvalState = approvalState;
+    }
 
     private VisitCar(VisitCarBuilder builder) {
         this.resident = builder.resident;

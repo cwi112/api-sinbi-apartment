@@ -11,6 +11,9 @@ public enum ResultCode {
     MISSING_DATA(-10000, "데이터를 찾을 수 없습니다."),
     DOES_NOT_MATCH_PASSWORD(-10001, "패스워드가 일치하지 않습니다."),
 
+    ACCESS_DENIED(-1000, "권한이 없습니다."),
+    USERNAME_SIGN_IN_FAILED(-1001, "가입된 사용자가 아닙니다."),
+    AUTHENTICATION_ENTRY_POINT(-1002, "접근 권한이 없습니다."),
 
     DOES_NOT_MATCH_ACCOUNT(-10002, "아이디가 일치하지 않습니다."),
     CHECK_ADMIN(-10003, "권한을 확인해주세요"),

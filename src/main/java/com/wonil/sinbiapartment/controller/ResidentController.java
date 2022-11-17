@@ -2,7 +2,10 @@ package com.wonil.sinbiapartment.controller;
 
 import com.wonil.sinbiapartment.enums.ResidentGroup;
 import com.wonil.sinbiapartment.model.CommonResult;
+import com.wonil.sinbiapartment.model.SingleResult;
+import com.wonil.sinbiapartment.model.resident.MyInfoItem;
 import com.wonil.sinbiapartment.model.resident.ResidentRequest;
+import com.wonil.sinbiapartment.service.MemberDataService;
 import com.wonil.sinbiapartment.service.ResidentService;
 import com.wonil.sinbiapartment.service.ResponseService;
 import io.swagger.annotations.Api;
@@ -20,12 +23,22 @@ import javax.validation.Valid;
 @RequestMapping("/v1/resident")
 public class ResidentController {
     private final ResidentService residentService;
+    private final MemberDataService memberDataService;
 
     @ApiOperation(value = "입주민 등록")
     @PostMapping("/new")
-    public CommonResult setResident(@RequestBody @Valid ResidentRequest request) {
-        residentService.setResident(request);
+    public CommonResult setResident(@RequestParam ResidentGroup residentGroup, @RequestBody @Valid ResidentRequest request) {
+        memberDataService.setMember(residentGroup, request);
         return ResponseService.getSuccessResult();
+    }
+
+    @ApiImplicitParams({
+            @ApiImplicitParam(name = "residentId", value = "회원 등록번호", required = true)
+    })
+    @ApiOperation(value = "내 정보 가져오기")
+    @GetMapping("/my-info/{residentId}")
+    public SingleResult<MyInfoItem> getMyInfo(@PathVariable long residentId) {
+        return ResponseService.getSingleResult(residentService.getMyInfo(residentId));
     }
 
     @ApiImplicitParams({

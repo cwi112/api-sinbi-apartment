@@ -23,7 +23,8 @@ public class ComplainCommentsItem {
         private final String content;
 
         public ComplainCommentsItemBuilder(ComplainComments complainComments) {
-            this.residentFullName = complainComments.getResident().getName() + "(" + ")";
+            this.residentFullName = complainComments.getResident().getName()
+                    + "(" + complainComments.getResident().getResidentGroup().getName() + ")";
             this.content = complainComments.getContent();
         }
 

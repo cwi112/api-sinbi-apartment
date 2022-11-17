@@ -14,6 +14,25 @@ import javax.servlet.http.HttpServletRequest;
 // 조언자
 @RestControllerAdvice
 public class ExceptionAdvice {
+
+    @ExceptionHandler(CAccessDeniedException.class)
+    @ResponseStatus(HttpStatus.UNAUTHORIZED)
+    protected CommonResult customException(HttpServletRequest request, CAccessDeniedException e) {
+        return ResponseService.getFailResult(ResultCode.ACCESS_DENIED);
+    }
+
+    @ExceptionHandler(CAuthenticationEntryPointException.class)
+    @ResponseStatus(HttpStatus.UNAUTHORIZED)
+    protected CommonResult customException(HttpServletRequest request, CAuthenticationEntryPointException e) {
+        return ResponseService.getFailResult(ResultCode.AUTHENTICATION_ENTRY_POINT);
+    }
+
+    @ExceptionHandler(CUsernameSignInFailedException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    protected CommonResult customException(HttpServletRequest request, CUsernameSignInFailedException e) {
+        return ResponseService.getFailResult(ResultCode.USERNAME_SIGN_IN_FAILED);
+    }
+
     @ExceptionHandler(Exception.class)
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     protected CommonResult defaultException(HttpServletRequest request, Exception e) { // 기본적인 출구

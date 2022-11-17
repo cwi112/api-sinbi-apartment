@@ -2,6 +2,9 @@ package com.wonil.sinbiapartment.controller;
 
 import com.wonil.sinbiapartment.entity.Resident;
 import com.wonil.sinbiapartment.model.CommonResult;
+import com.wonil.sinbiapartment.model.ListResult;
+import com.wonil.sinbiapartment.model.SingleResult;
+import com.wonil.sinbiapartment.model.housemember.FamilyDetailItem;
 import com.wonil.sinbiapartment.model.housemember.HouseMemberRequest;
 import com.wonil.sinbiapartment.service.HouseMemberService;
 import com.wonil.sinbiapartment.service.ResidentService;
@@ -33,5 +36,14 @@ public class HouseMemberController {
         houseMemberService.setHouseMember(resident, request);
 
         return ResponseService.getSuccessResult();
+    }
+
+    @ApiImplicitParams({
+            @ApiImplicitParam(name = "residentId", value = "회원 등록번호", required = true)
+    })
+    @ApiOperation(value = "가족 구성원 이름 가져오기")
+    @GetMapping("/family-detail/{residentId}")
+    public ListResult<FamilyDetailItem> getFamilyDetail(@PathVariable long residentId) {
+        return ResponseService.getListResult(houseMemberService.getFamilyDetail(residentId), true);
     }
 }
