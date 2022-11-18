@@ -30,7 +30,6 @@ public class NewsCommentsController {
     private final ResidentService residentService;
 
     @ApiImplicitParams({
-            @ApiImplicitParam(name = "residentId", value = "회원 등록번호", required = true),
             @ApiImplicitParam(name = "newsId", value = "아파트 소식 게시글 등록번호", required = true)
     })
     @ApiOperation(value = "게시물 댓글 작성")

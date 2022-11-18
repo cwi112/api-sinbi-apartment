@@ -56,7 +56,7 @@ public class ComplainService {
      * @return result 조건이 없는 모든 리스트
      */
     public ListResult<ComplainListItem> getComplainList() {
-        List<Complain> complains = complainRepository.findAll();
+        List<Complain> complains = complainRepository.findAllByOrderByIdDesc();
         List<ComplainListItem> result = new LinkedList<>();
 
         complains.forEach(complain -> {

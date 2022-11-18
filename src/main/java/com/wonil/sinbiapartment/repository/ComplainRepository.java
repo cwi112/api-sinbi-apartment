@@ -8,6 +8,7 @@ import java.util.List;
 
 public interface ComplainRepository extends JpaRepository<Complain, Long> {
     List<Complain> findAllByServiceState(ServiceState serviceState);
+    List<Complain> findAllByOrderByIdDesc();
 
     List<Complain> findAllByServiceStateOrderByIdDesc(ServiceState serviceState);
 }

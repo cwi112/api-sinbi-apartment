@@ -32,9 +32,7 @@ public class NewsController {
     @ApiOperation(value = "아파트 소식 등록")
     @PostMapping("/new")
     public CommonResult setNews(@RequestBody @Valid NewsRequest request) {
-        Resident resident = residentService.getResident();
-        newsService.setNews(resident, request);
-
+        newsService.setNews(request);
         return ResponseService.getSuccessResult();
     }
 

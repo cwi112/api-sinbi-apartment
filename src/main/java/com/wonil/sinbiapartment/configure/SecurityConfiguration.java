@@ -70,6 +70,12 @@ public class SecurityConfiguration extends WebSecurityConfigurerAdapter {
                         .antMatchers("/v1/house-member/new").hasAnyRole("ADMIN", "USER") // 세대원 등록
                         .antMatchers("/v1/complain-comments/comments/{complainId}").hasAnyRole("USER") // 민원 댓글 가져오기
                         .antMatchers("/v1/complain-comments/resident/complain/{complainId}").hasAnyRole("USER") // 민원 댓글작성
+                        .antMatchers("/v1/news/new").hasAnyRole("ADMIN") // 아파트 소식 등록하기
+                        .antMatchers("/v1/news/all").hasAnyRole("ADMIN", "USER") // 아파트 소식 전체 리스트 가져오기
+                        .antMatchers("/v1/news/detail/{newsId}").hasAnyRole("ADMIN", "USER") // 아파트 소식 디테일 가져오기
+                        .antMatchers("/v1/news/news-state/{newsId}").hasAnyRole("ADMIN") // 아파트 소식 상태 변경
+                        .antMatchers("/v1/news-comments/resident/news/{newsId}").hasAnyRole("ADMIN", "USER") // 아파트 소식 댓글 작성
+                        .antMatchers("/v1/news-comments/all/{newsId}").hasAnyRole("ADMIN", "USER") // 아파트 소식 댓글 가져오기
                         .antMatchers("/v1/login/**").permitAll() // 전체허용
                         .antMatchers("/v1/auth-test/test-admin").hasAnyRole("ADMIN")
                         .antMatchers("/v1/auth-test/test-user").hasAnyRole("USER")

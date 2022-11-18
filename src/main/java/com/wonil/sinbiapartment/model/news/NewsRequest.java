@@ -1,6 +1,5 @@
 package com.wonil.sinbiapartment.model.news;
 
-import com.wonil.sinbiapartment.enums.NewsState;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Getter;
 import lombok.Setter;
