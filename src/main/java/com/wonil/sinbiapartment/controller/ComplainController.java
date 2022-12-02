@@ -39,8 +39,12 @@ public class ComplainController {
 
     @ApiOperation(value = "민원 리스트 출력(공용)")
     @GetMapping("/all")
-    public ListResult<ComplainListItem> getComplainList() {
-        return ResponseService.getListResult(complainService.getComplainList(), true);
+    public ListResult<ComplainListItem> getComplainList(@RequestParam(value = "title", required = false) String title) {
+        if (title == null) {
+            return ResponseService.getListResult(complainService.getComplainList(), true);
+        } else {
+            return ResponseService.getListResult(complainService.getComplainListName(title), true);
+        }
     }
 
     @ApiOperation(value = "접수 상태 리스트 출력(공용)")

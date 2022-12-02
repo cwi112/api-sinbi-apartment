@@ -67,6 +67,7 @@ public class SecurityConfiguration extends WebSecurityConfigurerAdapter {
                         .antMatchers("/v1/visit-car/all").hasAnyRole("ADMIN", "USER") // 방문차량 신청 전체리스트
                         .antMatchers("/v1/house-member/family-detail").hasAnyRole("USER") // 세대주의 세대원 이름 불러오기
                         .antMatchers("/v1/resident/my-info").hasAnyRole("USER") // 내 정보 가져오기
+                        .antMatchers("/v1/resident/name").hasAnyRole("USER") // 내 이름 가져오기
                         .antMatchers("/v1/house-member/new").hasAnyRole("ADMIN", "USER") // 세대원 등록
                         .antMatchers("/v1/complain-comments/comments/{complainId}").hasAnyRole("USER") // 민원 댓글 가져오기
                         .antMatchers("/v1/complain-comments/resident/complain/{complainId}").hasAnyRole("USER") // 민원 댓글작성
@@ -76,6 +77,12 @@ public class SecurityConfiguration extends WebSecurityConfigurerAdapter {
                         .antMatchers("/v1/news/news-state/{newsId}").hasAnyRole("ADMIN") // 아파트 소식 상태 변경
                         .antMatchers("/v1/news-comments/resident/news/{newsId}").hasAnyRole("ADMIN", "USER") // 아파트 소식 댓글 작성
                         .antMatchers("/v1/news-comments/all/{newsId}").hasAnyRole("ADMIN", "USER") // 아파트 소식 댓글 가져오기
+                        .antMatchers("/v1/my-car/resident/car-all").hasAnyRole("ADMIN", "USER") // 입주민용 본인 차량리스트 가져오기
+                        .antMatchers("/v1/my-car/manager/{residentId}").hasAnyRole("ADMIN") // 관리자용 입주민의 차량 리스트 가져오기
+                        .antMatchers("/v1/my-car/new/{residentId}").hasAnyRole("ADMIN") // 입주민 차량 등록
+                        .antMatchers("/v1/admin-cost/new/{residentId}").hasAnyRole("ADMIN") // 관리자가 입주민의 관리비 등록
+                        .antMatchers("/v1/admin-cost/cost/month").hasAnyRole("USER") // 입주민의 전월 관리비 숫자 가져오기
+                        .antMatchers("/v1/meeting/category").hasAnyRole("ADMIN", "USER")
                         .antMatchers("/v1/login/**").permitAll() // 전체허용
                         .antMatchers("/v1/auth-test/test-admin").hasAnyRole("ADMIN")
                         .antMatchers("/v1/auth-test/test-user").hasAnyRole("USER")

@@ -8,7 +8,8 @@ import lombok.Getter;
 public enum Category {
     FAMOUS_RESTAURANT("맛집"),
     EXERCISE("운동"),
-    SECONDHAND("중고거래");
+    SECONDHAND("중고거래"),
+    BIKE_CLUB("바이크 동호회");
     
 
     private final String name;

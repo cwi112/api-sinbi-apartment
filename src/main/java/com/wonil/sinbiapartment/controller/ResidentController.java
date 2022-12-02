@@ -4,6 +4,7 @@ import com.wonil.sinbiapartment.enums.ResidentGroup;
 import com.wonil.sinbiapartment.model.CommonResult;
 import com.wonil.sinbiapartment.model.SingleResult;
 import com.wonil.sinbiapartment.model.resident.MyInfoItem;
+import com.wonil.sinbiapartment.model.resident.ResidentNameItem;
 import com.wonil.sinbiapartment.model.resident.ResidentRequest;
 import com.wonil.sinbiapartment.service.MemberDataService;
 import com.wonil.sinbiapartment.service.ResidentService;
@@ -47,5 +48,11 @@ public class ResidentController {
     public CommonResult putResidentAdmin(@PathVariable long residentId, @RequestParam ResidentGroup residentGroup) {
         residentService.putResidentAdmin(residentId, residentGroup);
         return ResponseService.getSuccessResult();
+    }
+
+    @ApiOperation(value = "이름 가져오기 -> 로그인 후 띄워줄 용도")
+    @GetMapping("/name")
+    public SingleResult<ResidentNameItem> getName() {
+        return ResponseService.getSingleResult(residentService.getName());
     }
 }

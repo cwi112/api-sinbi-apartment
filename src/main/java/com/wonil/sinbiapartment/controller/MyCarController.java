@@ -2,6 +2,8 @@ package com.wonil.sinbiapartment.controller;
 
 import com.wonil.sinbiapartment.entity.Resident;
 import com.wonil.sinbiapartment.model.CommonResult;
+import com.wonil.sinbiapartment.model.ListResult;
+import com.wonil.sinbiapartment.model.mycar.MyCarListItem;
 import com.wonil.sinbiapartment.model.mycar.MyCarRequest;
 import com.wonil.sinbiapartment.service.MyCarService;
 import com.wonil.sinbiapartment.service.ResidentService;
@@ -24,12 +26,31 @@ public class MyCarController {
     private final ResidentService residentService;
 
 
+    @ApiImplicitParams({
+            @ApiImplicitParam(name = "residentId", value = "회원 등록번호", required = true)
+    })
     @ApiOperation(value = "우리집 자동차 등록")
-    @PostMapping("/new")
+    @PostMapping("/new/{residentId}")
     public CommonResult setMyCar(@PathVariable long residentId, @RequestBody @Valid MyCarRequest request) {
-        Resident resident = residentService.getResident();
+        Resident resident = residentService.getResidentManager(residentId);
         myCarService.setMyCar(resident, request);
 
         return ResponseService.getSuccessResult();
     }
+
+    @ApiOperation(value = "입주민의 자동차 목록 가져오기 - 입주민용")
+    @GetMapping("/resident/car-all")
+    public ListResult<MyCarListItem> getMyCar() {
+        return ResponseService.getListResult(myCarService.getMyCar(), true);
+    }
+
+    @ApiImplicitParams({
+            @ApiImplicitParam(name = "residentId", value = "회원 등록번호", required = true)
+    })
+    @ApiOperation(value = "입주민의 자동차 목록 가져오기 - 관리자용")
+    @GetMapping("/manager/{residentId}")
+    public ListResult<MyCarListItem> getMyCar(@PathVariable long residentId) {
+        return ResponseService.getListResult(myCarService.getMyCarManager(residentId), true);
+    }
+
 }

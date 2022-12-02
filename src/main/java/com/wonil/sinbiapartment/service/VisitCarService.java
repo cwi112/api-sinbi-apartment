@@ -2,7 +2,6 @@ package com.wonil.sinbiapartment.service;
 
 import com.wonil.sinbiapartment.entity.Resident;
 import com.wonil.sinbiapartment.entity.VisitCar;
-import com.wonil.sinbiapartment.enums.ApprovalState;
 import com.wonil.sinbiapartment.exception.CAccessDeniedException;
 import com.wonil.sinbiapartment.exception.CMissingDataException;
 import com.wonil.sinbiapartment.model.ListResult;
@@ -31,10 +30,11 @@ public class VisitCarService {
         if (!resident.getIsEnable()) throw new CAccessDeniedException(); // 회원이 탈퇴상태라면 권한이 없습니다 던지기
         return resident;
     }
+
     /**
      * 입주민이 신청할 방문차량 작성 메소드
      *
-     * @param request   방문차량 신청 작성 Model
+     * @param request 방문차량 신청 작성 Model
      */
     public void setVisitCar(VisitCarRequest request) {
         Resident resident = getMemberData();

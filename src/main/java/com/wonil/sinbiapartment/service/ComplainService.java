@@ -51,6 +51,22 @@ public class ComplainService {
     }
 
     /**
+     * 민원 게시글에 뿌려질 리스트 제목 가져오기(제목 검색)
+     *
+     * @return result
+     */
+    public ListResult<ComplainListItem> getComplainListName(String title) {
+        List<Complain> complains = complainRepository.findAllByTitleContainingOrderByIdDesc(title);
+        List<ComplainListItem> result = new LinkedList<>();
+
+        complains.forEach(complain -> {
+            ComplainListItem complainListItem = new ComplainListItem.ComplainListItemBuilder(complain).build();
+            result.add(complainListItem);
+        });
+        return ListConvertService.settingResult(result);
+    }
+
+    /**
      * 민원 게시글에 뿌려질 리스트 제목 가져오기
      *
      * @return result 조건이 없는 모든 리스트
@@ -131,7 +147,7 @@ public class ComplainService {
     /**
      * 관리자가 민원 게시글 상태 수정하기
      *
-     * @param complainId 민원 게시글 시퀀스
+     * @param complainId   민원 게시글 시퀀스
      * @param serviceState 민원 게시글 상태
      */
     public void putComplainState(long complainId, ServiceState serviceState) {

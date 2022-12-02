@@ -42,6 +42,11 @@ public class HouseMemberService {
         houseMemberRepository.save(houseMember);
     }
 
+    /**
+     * 세대원의 정보 가져오기
+     *
+     * @return FamilyDetailItem 세대원의 상세 정보 반환
+     */
     public ListResult<FamilyDetailItem> getFamilyDetail() {
         Resident resident = getMemberData();
         List<HouseMember> houseMembers = houseMemberRepository.findAllByResident_Id(resident.getId());

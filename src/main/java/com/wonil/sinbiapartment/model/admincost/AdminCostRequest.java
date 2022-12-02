@@ -14,11 +14,4 @@ public class AdminCostRequest {
     @ApiModelProperty(required = true)
     private Double price;
 
-    @NotNull
-    @ApiModelProperty(required = true)
-    private LocalDate dateStart;
-
-    @NotNull
-    @ApiModelProperty(required = true)
-    private LocalDate dateEnd;
 }

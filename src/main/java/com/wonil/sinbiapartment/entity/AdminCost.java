@@ -43,11 +43,11 @@ public class AdminCost {
         private final LocalDate dateStart;
         private final LocalDate dateEnd;
 
-        public AdminCostBuilder(Resident resident, AdminCostRequest request) {
+        public AdminCostBuilder(Resident resident, AdminCostRequest request, LocalDate dateStart, LocalDate dateEnd) {
             this.resident = resident;
             this.price = request.getPrice();
-            this.dateStart = request.getDateStart();
-            this.dateEnd = request.getDateEnd();
+            this.dateStart = dateStart;
+            this.dateEnd = dateEnd;
         }
 
         @Override

@@ -6,6 +6,7 @@ import com.wonil.sinbiapartment.model.CommonResult;
 import com.wonil.sinbiapartment.model.ListResult;
 import com.wonil.sinbiapartment.model.SingleResult;
 import org.springframework.stereotype.Service;
+
 @Service
 public class ResponseService { // 협업하는 공간이라 RequiredArgsConstructor 없음
     public static <T> ListResult<T> getListResult(ListResult<T> result, boolean isSuccess) {
@@ -15,8 +16,8 @@ public class ResponseService { // 협업하는 공간이라 RequiredArgsConstruc
     }
 
     public static <T> SingleResult<T> getSingleResult(T data) {
-    // 무언가 하나를 받을거야 알겠지? > returnType model 에서 그대로 빼옴
-    // 무언가 하나를 받을게라고 선언해줬기에 바구니 안에 T를 받을 수 있음
+        // 무언가 하나를 받을거야 알겠지? > returnType model 에서 그대로 빼옴
+        // 무언가 하나를 받을게라고 선언해줬기에 바구니 안에 T를 받을 수 있음
         SingleResult<T> result = new SingleResult<>();
         result.setData(data);
         setSuccessResult(result); // 밑에 Success 에 대한 메소드를 만들어 놨으니 재사용
@@ -31,6 +32,7 @@ public class ResponseService { // 협업하는 공간이라 RequiredArgsConstruc
 
         return result;
     }
+
     // Success 일 경우 밑 Success 메소드에서 설정한 Code, Msg 출력
     // enum 추가
     public static CommonResult getFailResult(ResultCode resultCode) {

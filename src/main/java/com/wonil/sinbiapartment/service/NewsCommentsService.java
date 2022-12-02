@@ -3,7 +3,6 @@ package com.wonil.sinbiapartment.service;
 import com.wonil.sinbiapartment.entity.News;
 import com.wonil.sinbiapartment.entity.NewsComments;
 import com.wonil.sinbiapartment.entity.Resident;
-import com.wonil.sinbiapartment.exception.CMissingDataException;
 import com.wonil.sinbiapartment.model.ListResult;
 import com.wonil.sinbiapartment.model.newscomments.NewsCommentsItem;
 import com.wonil.sinbiapartment.model.newscomments.NewsCommentsRequest;
@@ -23,8 +22,8 @@ public class NewsCommentsService {
      * 아파트 소식 댓글 작성하기
      *
      * @param resident 회원 시퀀스 record
-     * @param news 아파트 소식 시퀀스 record
-     * @param request 아파트 소식 작성 model
+     * @param news     아파트 소식 시퀀스 record
+     * @param request  아파트 소식 작성 model
      */
     public void setNewsComments(Resident resident, News news, NewsCommentsRequest request) {
         NewsComments newsComments = new NewsComments.NewsCommentsBuilder(resident, news, request).build();
@@ -33,7 +32,7 @@ public class NewsCommentsService {
 
     /**
      * 아파트 소식 게시글 댓글 가져오기
-     * 
+     *
      * @param newsId 소식 게시글 시퀀스
      * @return NewsCommentsItem 댓글 Model
      */

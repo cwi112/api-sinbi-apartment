@@ -5,7 +5,6 @@ import com.wonil.sinbiapartment.entity.Resident;
 import com.wonil.sinbiapartment.enums.ResidentGroup;
 import com.wonil.sinbiapartment.exception.*;
 import com.wonil.sinbiapartment.model.resident.LoginRequest;
-import com.wonil.sinbiapartment.model.resident.LoginResponse;
 import com.wonil.sinbiapartment.model.resident.LoginSecurityResponse;
 import com.wonil.sinbiapartment.repository.ResidentRepository;
 import lombok.RequiredArgsConstructor;
@@ -30,15 +29,5 @@ public class LoginService {
         String token = jwtTokenProvider.createToken(String.valueOf(resident.getUsername()), resident.getResidentGroup().toString(), loginType);
 
         return new LoginSecurityResponse.LoginSecurityResponseBuilder(token, resident.getName()).build();
-    }
-    public LoginResponse doResidentLogin(LoginRequest request) {
-        Resident resident = residentRepository.findByUsername(request.getUsername()).orElseThrow(CMissingDataException::new);
-
-        if (!resident.getIsEnable()) throw new CCheckEnableException();
-        if (!resident.getUsername().equals(request.getUsername())) throw new CDoesNotMatchAccountException();
-        if (!resident.getPassword().equals(request.getPassword())) throw new CDoesNotMatchPasswordException();
-        //if (resident.getIsAdmin()) throw new CCheckAdminException();
-
-        return new LoginResponse.LoginResponseBuilder(resident).build();
     }
 }

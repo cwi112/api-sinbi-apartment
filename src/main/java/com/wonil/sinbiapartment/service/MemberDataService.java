@@ -18,6 +18,9 @@ public class MemberDataService {
     private final ResidentRepository residentRepository;
     private final PasswordEncoder passwordEncoder;
 
+    /**
+     * DB Member 테이블에 아무 데이터가 없는 경우, 슈퍼관리자 아이디 생성
+     */
     public void setFirstMember() {
         String username = "superadmin";
         String password = "idjh195233";

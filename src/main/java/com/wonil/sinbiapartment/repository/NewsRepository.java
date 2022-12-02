@@ -9,5 +9,5 @@ import java.util.Optional;
 
 public interface NewsRepository extends JpaRepository<News, Long> {
 
-    News findByResident_IdAndResident_ResidentGroup(Long resident_id, ResidentGroup residentGroup);
+//    News findByResident_IdAndResident_ResidentGroup(Long resident_id, ResidentGroup residentGroup);
 }

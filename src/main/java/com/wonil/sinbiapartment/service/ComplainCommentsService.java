@@ -4,7 +4,6 @@ import com.wonil.sinbiapartment.entity.Complain;
 import com.wonil.sinbiapartment.entity.ComplainComments;
 import com.wonil.sinbiapartment.entity.Resident;
 import com.wonil.sinbiapartment.exception.CAccessDeniedException;
-import com.wonil.sinbiapartment.exception.CCheckAdminException;
 import com.wonil.sinbiapartment.exception.CMissingDataException;
 import com.wonil.sinbiapartment.model.ListResult;
 import com.wonil.sinbiapartment.model.complaincomments.ComplainCommentsItem;
@@ -37,7 +36,7 @@ public class ComplainCommentsService {
      * 민원 게시글에 대한 댓글 작성하기
      *
      * @param complain 민원 게시글 시퀀스
-     * @param request 댓글 작성 Model
+     * @param request  댓글 작성 Model
      */
     public void setComplainComments(Complain complain, ComplainCommentsRequest request) {
         Resident resident = getMemberData();

@@ -3,9 +3,7 @@ package com.wonil.sinbiapartment.service;
 import com.wonil.sinbiapartment.entity.News;
 import com.wonil.sinbiapartment.entity.Resident;
 import com.wonil.sinbiapartment.enums.NewsState;
-import com.wonil.sinbiapartment.enums.ResidentGroup;
 import com.wonil.sinbiapartment.exception.CAccessDeniedException;
-import com.wonil.sinbiapartment.exception.CCheckAdminException;
 import com.wonil.sinbiapartment.exception.CCheckResidentException;
 import com.wonil.sinbiapartment.exception.CMissingDataException;
 import com.wonil.sinbiapartment.model.ListResult;
@@ -83,7 +81,7 @@ public class NewsService {
     /**
      * 아파트 소식 상태 변경하기
      *
-     * @param newsId 아파트 소식 시퀀스
+     * @param newsId    아파트 소식 시퀀스
      * @param newsState 아파트 소식 상태 Enum
      */
     public void putNewsState(long newsId, NewsState newsState) {

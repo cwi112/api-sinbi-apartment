@@ -6,6 +6,7 @@ import com.wonil.sinbiapartment.exception.CAccessDeniedException;
 import com.wonil.sinbiapartment.exception.CCheckResidentException;
 import com.wonil.sinbiapartment.exception.CMissingDataException;
 import com.wonil.sinbiapartment.model.resident.MyInfoItem;
+import com.wonil.sinbiapartment.model.resident.ResidentNameItem;
 import com.wonil.sinbiapartment.repository.ResidentRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.Authentication;
@@ -24,14 +25,36 @@ public class ResidentService {
         if (!resident.getIsEnable()) throw new CAccessDeniedException(); // 회원이 탈퇴상태라면 권한이 없습니다 던지기
         return resident;
     }
+
     /**
      * 해당 시퀀스 Record 반환
+     * 입주민용
      *
      * @return Resident Record
      */
     public Resident getResident() {
         Resident resident = getMemberData();
         return residentRepository.findById(resident.getId()).orElseThrow(CCheckResidentException::new);
+    }
+
+    /**
+     * 관리자용 resident record 가져오기
+     *
+     * @return Resident Record
+     */
+    public Resident getResidentManager(long residentId) {
+        return residentRepository.findById(residentId).orElseThrow(CCheckResidentException::new);
+    }
+
+    /**
+     * 로그인 회원명 가져오기
+     *
+     * @return
+     */
+    public ResidentNameItem getName() {
+        Resident resident = getMemberData();
+        ResidentNameItem result = new ResidentNameItem.ResidentNameItemBuilder(resident).build();
+        return result;
     }
 
 //    /**
@@ -53,7 +76,7 @@ public class ResidentService {
     /**
      * 권한 변경
      *
-     * @param residentId 회원 시퀀스
+     * @param residentId    회원 시퀀스
      * @param residentGroup 입주민 or 관리자 권한
      */
     public void putResidentAdmin(long residentId, ResidentGroup residentGroup) {
