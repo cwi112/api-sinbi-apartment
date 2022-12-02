@@ -1,6 +1,5 @@
 package com.wonil.sinbiapartment.controller;
 
-import com.wonil.sinbiapartment.entity.Resident;
 import com.wonil.sinbiapartment.enums.ServiceState;
 import com.wonil.sinbiapartment.model.CommonResult;
 import com.wonil.sinbiapartment.model.ListResult;
@@ -9,13 +8,11 @@ import com.wonil.sinbiapartment.model.complain.ComplainDetailItem;
 import com.wonil.sinbiapartment.model.complain.ComplainListItem;
 import com.wonil.sinbiapartment.model.complain.ComplainRequest;
 import com.wonil.sinbiapartment.service.ComplainService;
-import com.wonil.sinbiapartment.service.ResidentService;
 import com.wonil.sinbiapartment.service.ResponseService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
 import io.swagger.annotations.ApiOperation;
-import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
@@ -27,7 +24,6 @@ import javax.validation.Valid;
 @RequestMapping("/v1/complain")
 public class ComplainController {
     private final ComplainService complainService;
-    private final ResidentService residentService;
 
 
     @ApiOperation(value = "민원 등록")

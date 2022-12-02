@@ -1,7 +1,6 @@
 package com.wonil.sinbiapartment.controller;
 
 import com.wonil.sinbiapartment.entity.Complain;
-import com.wonil.sinbiapartment.entity.Resident;
 import com.wonil.sinbiapartment.model.CommonResult;
 import com.wonil.sinbiapartment.model.ListResult;
 import com.wonil.sinbiapartment.model.complaincomments.ComplainCommentsItem;
@@ -24,7 +23,6 @@ import javax.validation.Valid;
 @RequiredArgsConstructor
 @RequestMapping("/v1/complain-comments")
 public class ComplainCommentsController {
-    private final ResidentService residentService;
     private final ComplainService complainService;
     private final ComplainCommentsService complainCommentsService;
 

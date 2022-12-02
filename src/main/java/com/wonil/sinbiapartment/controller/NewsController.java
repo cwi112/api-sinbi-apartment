@@ -1,6 +1,5 @@
 package com.wonil.sinbiapartment.controller;
 
-import com.wonil.sinbiapartment.entity.Resident;
 import com.wonil.sinbiapartment.enums.NewsState;
 import com.wonil.sinbiapartment.model.CommonResult;
 import com.wonil.sinbiapartment.model.ListResult;
@@ -9,7 +8,6 @@ import com.wonil.sinbiapartment.model.news.NewsDetailItem;
 import com.wonil.sinbiapartment.model.news.NewsListItem;
 import com.wonil.sinbiapartment.model.news.NewsRequest;
 import com.wonil.sinbiapartment.service.NewsService;
-import com.wonil.sinbiapartment.service.ResidentService;
 import com.wonil.sinbiapartment.service.ResponseService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
@@ -26,7 +24,6 @@ import javax.validation.Valid;
 @RequestMapping("/v1/news")
 public class NewsController {
     private final NewsService newsService;
-    private final ResidentService residentService;
 
 
     @ApiOperation(value = "아파트 소식 등록")

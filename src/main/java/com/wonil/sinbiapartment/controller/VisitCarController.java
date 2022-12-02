@@ -1,7 +1,5 @@
 package com.wonil.sinbiapartment.controller;
 
-import com.wonil.sinbiapartment.entity.Resident;
-import com.wonil.sinbiapartment.enums.ApprovalState;
 import com.wonil.sinbiapartment.model.CommonResult;
 import com.wonil.sinbiapartment.model.ListResult;
 import com.wonil.sinbiapartment.model.visitcar.VisitCarListItem;
@@ -24,7 +22,6 @@ import javax.validation.Valid;
 @RequestMapping("/v1/visit-car")
 public class VisitCarController {
     private final VisitCarService visitCarService;
-    private final ResidentService residentService;
 
 
     @ApiOperation(value = "방문차량 등록")
