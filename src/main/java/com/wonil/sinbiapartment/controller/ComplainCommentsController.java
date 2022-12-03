@@ -7,7 +7,6 @@ import com.wonil.sinbiapartment.model.complaincomments.ComplainCommentsItem;
 import com.wonil.sinbiapartment.model.complaincomments.ComplainCommentsRequest;
 import com.wonil.sinbiapartment.service.ComplainCommentsService;
 import com.wonil.sinbiapartment.service.ComplainService;
-import com.wonil.sinbiapartment.service.ResidentService;
 import com.wonil.sinbiapartment.service.ResponseService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;

@@ -38,6 +38,10 @@ public class MeetingService {
         return resident;
     }
 
+    public Meeting getMeeting(long meetingId) {
+        return meetingRepository.findById(meetingId).orElseThrow(CMissingDataException::new);
+    }
+
     /**
      * 모임 정보 등록하기 - 입주민용
      *

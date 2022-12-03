@@ -86,6 +86,8 @@ public class SecurityConfiguration extends WebSecurityConfigurerAdapter {
                         .antMatchers("/v1/meeting/new").hasAnyRole("USER") // 모임 글 등록하기
                         .antMatchers("/v1/meeting/category/name").hasAnyRole("USER") // 카테고리별 모임 게시글 가져오기
                         .antMatchers("/v1/meeting/category/{meetingId}").hasAnyRole("USER") // 모임 게시글 상세정보 가져오기
+                .antMatchers("/v1/meeting-comments/resident/meeting/{meetingId}").hasAnyRole("USER") // 사용자가 모임게시글에 댓글달기
+                .antMatchers("/v1/meeting-comments/comments/{meetingId}").hasAnyRole("USER") // 모임 게시글 댓글 가져오기
                         .antMatchers("/v1/login/**").permitAll() // 전체허용
                         .antMatchers("/v1/auth-test/test-admin").hasAnyRole("ADMIN")
                         .antMatchers("/v1/auth-test/test-user").hasAnyRole("USER")
