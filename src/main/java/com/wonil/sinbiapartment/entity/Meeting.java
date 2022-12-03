@@ -32,9 +32,6 @@ public class Meeting {
     @Column(nullable = false, length = 50)
     private String content;
 
-    @Column(nullable = false, length = 30)
-    private String subTitle;
-
     @Column(nullable = false)
     private LocalDateTime dateCreate;
 
@@ -46,7 +43,6 @@ public class Meeting {
         this.category = builder.category;
         this.title = builder.title;
         this.content = builder.content;
-        this.subTitle = builder.subTitle;
         this.dateCreate = builder.dateCreate;
         this.dateUpdate = builder.dateUpdate;
     }
@@ -56,7 +52,6 @@ public class Meeting {
         private final Category category;
         private final String title;
         private final String content;
-        private final String subTitle;
         private final LocalDateTime dateCreate;
         private final LocalDateTime dateUpdate;
 
@@ -65,7 +60,6 @@ public class Meeting {
             this.category = request.getCategory();
             this.title = request.getTitle();
             this.content = request.getContent();
-            this.subTitle = request.getSubTitle();
             this.dateCreate = LocalDateTime.now();
             this.dateUpdate = LocalDateTime.now();
         }

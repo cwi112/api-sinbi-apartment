@@ -82,7 +82,10 @@ public class SecurityConfiguration extends WebSecurityConfigurerAdapter {
                         .antMatchers("/v1/my-car/new/{residentId}").hasAnyRole("ADMIN") // 입주민 차량 등록
                         .antMatchers("/v1/admin-cost/new/{residentId}").hasAnyRole("ADMIN") // 관리자가 입주민의 관리비 등록
                         .antMatchers("/v1/admin-cost/cost/month").hasAnyRole("USER") // 입주민의 전월 관리비 숫자 가져오기
-                        .antMatchers("/v1/meeting/category").hasAnyRole("ADMIN", "USER")
+                        .antMatchers("/v1/meeting/category").hasAnyRole("ADMIN", "USER") // 카테고리 모임 가져오기
+                        .antMatchers("/v1/meeting/new").hasAnyRole("USER") // 모임 글 등록하기
+                        .antMatchers("/v1/meeting/category/name").hasAnyRole("USER") // 카테고리별 모임 게시글 가져오기
+                        .antMatchers("/v1/meeting/category/{meetingId}").hasAnyRole("USER") // 모임 게시글 상세정보 가져오기
                         .antMatchers("/v1/login/**").permitAll() // 전체허용
                         .antMatchers("/v1/auth-test/test-admin").hasAnyRole("ADMIN")
                         .antMatchers("/v1/auth-test/test-user").hasAnyRole("USER")

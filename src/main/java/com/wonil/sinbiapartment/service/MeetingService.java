@@ -1,13 +1,18 @@
 package com.wonil.sinbiapartment.service;
 
 import com.wonil.sinbiapartment.entity.Meeting;
+import com.wonil.sinbiapartment.entity.News;
 import com.wonil.sinbiapartment.entity.Resident;
 import com.wonil.sinbiapartment.enums.Category;
 import com.wonil.sinbiapartment.exception.CAccessDeniedException;
+import com.wonil.sinbiapartment.exception.CCheckResidentException;
 import com.wonil.sinbiapartment.exception.CMissingDataException;
 import com.wonil.sinbiapartment.model.ListResult;
 import com.wonil.sinbiapartment.model.meeting.MeetingCategoryItem;
+import com.wonil.sinbiapartment.model.meeting.MeetingDetail;
+import com.wonil.sinbiapartment.model.meeting.MeetingListItem;
 import com.wonil.sinbiapartment.model.meeting.MeetingRequest;
+import com.wonil.sinbiapartment.model.news.NewsDetailItem;
 import com.wonil.sinbiapartment.repository.MeetingRepository;
 import com.wonil.sinbiapartment.repository.ResidentRepository;
 import lombok.RequiredArgsConstructor;
@@ -34,7 +39,7 @@ public class MeetingService {
     }
 
     /**
-     * 모임 정보 등록하기
+     * 모임 정보 등록하기 - 입주민용
      *
      * @param request MeetingRequest 등록 Form
      */
@@ -58,5 +63,32 @@ public class MeetingService {
         });
         return ListConvertService.settingResult(result);
 
+    }
+
+    /**
+     * 카테고리별 모임 게시글 가져오기
+     *
+     * @param category 아파트 소식 시퀀스
+     * @return MeetingListItem list 정보
+     */
+    public ListResult<MeetingListItem> getMeetingList(Category category) {
+        List<Meeting> meetings = meetingRepository.findAllByCategoryOrderByIdDesc(category);
+        List<MeetingListItem> result = new LinkedList<>();
+        meetings.forEach(meeting -> {
+            MeetingListItem meetingListItem = new MeetingListItem.MeetingListItemBuilder(meeting).build();
+            result.add(meetingListItem);
+        });
+        return ListConvertService.settingResult(result);
+    }
+
+    /**
+     * 모임 게시글 상세정보 가져오기
+     *
+     * @param meetingId 아파트 소식 시퀀스
+     * @return MeetingDetail 상세정보 Model
+     */
+    public MeetingDetail getMeetingDetail(long meetingId) {
+        Meeting meeting = meetingRepository.findById(meetingId).orElseThrow(CCheckResidentException::new);
+        return new MeetingDetail.MeetingDetailBuilder(meeting).build();
     }
 }

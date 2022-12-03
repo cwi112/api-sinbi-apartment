@@ -24,9 +24,4 @@ public class MeetingRequest {
     @Length(min = 1, max = 50)
     @ApiModelProperty(required = true)
     private String content;
-
-    @NotNull
-    @Length(min = 1, max = 30)
-    @ApiModelProperty(required = true)
-    private String subTitle;
 }

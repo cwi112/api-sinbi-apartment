@@ -9,18 +9,29 @@ import lombok.NoArgsConstructor;
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class MeetingCategoryItem {
-    private String categories;
+    private Category category;
+    private String categoryName;
+    private String categoryIntroduce;
+    private String imgUrl;
 
     private MeetingCategoryItem(MeetingCategoryItemBuilder builder) {
-        this.categories = builder.categories;
+        this.category = builder.category;
+        this.categoryName = builder.categoryName;
+        this.categoryIntroduce = builder.categoryIntroduce;
+        this.imgUrl = builder.imgUrl;
     }
 
     public static class MeetingCategoryItemBuilder implements CommonModelBuilder<MeetingCategoryItem> {
-
-        private final String categories;
+        private final Category category;
+        private final String categoryName;
+        private final String categoryIntroduce;
+        private final String imgUrl;
 
         public MeetingCategoryItemBuilder(Category category) {
-            this.categories = category.getName();
+            this.category = category;
+            this.categoryName = category.getName();
+            this.categoryIntroduce = category.getIntroduce();
+            this.imgUrl = category.getImgUrl();
         }
 
         @Override
