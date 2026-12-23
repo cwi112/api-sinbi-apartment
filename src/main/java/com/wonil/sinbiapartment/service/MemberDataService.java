@@ -42,7 +42,7 @@ public class MemberDataService {
             residentRequest.setAddress("서울특별시 강남구 반포대로");
             residentRequest.setApt_dong(111);
             residentRequest.setApt_number(4001);
-            residentRequest.setPhone("010-6490-9031");
+            residentRequest.setPhone("010-0000-0000");
 
             setMember(ResidentGroup.ROLE_ADMIN, residentRequest);
         }
