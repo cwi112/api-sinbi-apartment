@@ -1,11 +1,14 @@
+# 비밀 값은 프로젝트 폴더의 .env 또는 환경 변수에서 읽는다 (.env.example 참고)
 spring:
+  config:
+    import: optional:file:.env[.properties]
   mvc:
     pathmatch:
       matching-strategy: ant_path_matcher
   datasource:
-    url: jdbc:postgresql://192.168.0.2:5432/jwi
-    username: jwi
-    password: 12345678
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
     hikari:
       maximum-pool-size: 10
     driver-class-name: org.postgresql.Driver
@@ -22,4 +25,8 @@ spring:
         lob:
           non_contextual_creation: true
   jwt:
-    secret: asdkjkjeio
+    secret: ${JWT_SECRET}
+
+# 처음 실행할 때 만드는 최고관리자 계정의 비밀번호
+admin:
+  password: ${ADMIN_PASSWORD}

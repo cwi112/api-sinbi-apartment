@@ -12,3 +12,10 @@
 ## 사용 기술
 
 Java 17, Spring Boot, Spring Security, JWT, JPA, PostgreSQL, Swagger
+
+## 실행
+
+```bash
+cp .env.example .env    # DB 정보와 비밀 값을 채웁니다
+./gradlew bootRun
+```
