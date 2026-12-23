@@ -9,6 +9,7 @@ import com.wonil.sinbiapartment.lib.CommonCheck;
 import com.wonil.sinbiapartment.model.resident.ResidentRequest;
 import com.wonil.sinbiapartment.repository.ResidentRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -18,15 +19,21 @@ public class MemberDataService {
     private final ResidentRepository residentRepository;
     private final PasswordEncoder passwordEncoder;
 
+    /** 최고관리자 첫 비밀번호. .env의 ADMIN_PASSWORD에서 읽는다 */
+    @Value("${admin.password}")
+    private String adminPassword;
+
     /**
      * DB Member 테이블에 아무 데이터가 없는 경우, 슈퍼관리자 아이디 생성
      */
     public void setFirstMember() {
         String username = "superadmin";
-        String password = "idjh195233";
+        String password = adminPassword;
         boolean isSuperAdmin = isNewUsername(username);
 
         if (isSuperAdmin) {
+            if (password.isBlank()) throw new IllegalStateException("ADMIN_PASSWORD가 비어 있습니다. .env를 확인하세요.");
+
             ResidentRequest residentRequest = new ResidentRequest();
             residentRequest.setUsername(username);
             residentRequest.setPassword(password);
